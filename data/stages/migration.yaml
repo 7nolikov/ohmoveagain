@@ -10,9 +10,9 @@ sources:
     type: official
     lastChecked: "2026-02-01"
   - id: hnb
-    url: "https://www.hnb.hr/en"
+    url: "https://www.hnb.hr/en/currency/euro-banknotes"
     type: official
-    lastChecked: "2026-01-01"
+    lastChecked: "2026-12-12"
   - id: eu-pets
     url: "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en"
     type: supranational

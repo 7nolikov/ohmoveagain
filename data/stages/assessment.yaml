@@ -98,7 +98,7 @@ checklist:
       - id: medical-baseline
         source:
           url: "https://www.who.int/health-topics/travel-and-health"
-          asOf: "2026-05-01"
+          asOf: "2026-12-12"
 
 artifacts:
   - id: runway-calc
