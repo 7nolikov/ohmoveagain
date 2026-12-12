@@ -5,7 +5,9 @@ name: Link check (weekly)
 # Trigger manually via the Actions tab if a one-off check is needed.
 on:
   schedule:
-    - cron: '0 6 * * 0'  # Sundays 06:00 UTC
+    # Off the hour on purpose: GitHub queues scheduled runs at :00 and drops
+    # some under load. The 06:00 slot started at 15:24 UTC on 2026-12-06.
+    - cron: '37 6 * * 0'  # Sundays 06:37 UTC
   workflow_dispatch:
 
 permissions:
