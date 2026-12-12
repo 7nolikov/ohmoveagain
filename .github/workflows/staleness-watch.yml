@@ -11,7 +11,8 @@ name: Staleness watch
 
 on:
   schedule:
-    - cron: '0 9 * * 1'   # every Monday 09:00 UTC
+    # Off the hour on purpose — see the same note in linkcheck.yml.
+    - cron: '43 9 * * 1'  # every Monday 09:43 UTC
   workflow_dispatch:       # manual trigger for testing
 
 permissions:
