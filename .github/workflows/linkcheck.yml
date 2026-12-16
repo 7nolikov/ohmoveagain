@@ -24,7 +24,7 @@ concurrency:
 # hardcoded here while the other two read an env var, which is exactly how a
 # link check ends up silently auditing a different build than it ships.
 env:
-  HUGO_VERSION: "0.160.1"
+  HUGO_VERSION: "0.172.3"
 
 jobs:
   link-check:
