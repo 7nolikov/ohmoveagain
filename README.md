@@ -91,7 +91,7 @@ The site also ships a [runway calculator](https://ohmoveagain.com/calculator/) t
 
 | Layer | Tool |
 | --- | --- |
-| Static site generator | [Hugo](https://gohugo.io/) v0.160.1 extended |
+| Static site generator | [Hugo](https://gohugo.io/) v0.172.3 extended |
 | Client interactivity | [Alpine.js](https://alpinejs.dev/) v3 (SRI-pinned) |
 | Form handling | [Formspree](https://formspree.io/) |
 | Hosting | GitHub Pages |
@@ -115,7 +115,7 @@ The site also ships `'unsafe-inline'` in `script-src`. This covers inline `<scri
 
 ### Prerequisites
 
-- Hugo extended `0.160.1` or newer (`brew install hugo`)
+- Hugo extended `0.172.3` or newer (`brew install hugo`)
 - Node 20+ (only if you need to run i18n scripts locally)
 
 ### Run locally
