@@ -72,3 +72,31 @@ export function gatherSources(onParseError = () => {}) {
 // changed host, a changed path, a query string appended by a login redirect —
 // is a real difference and the point of the check.
 export const normalize = (u) => u.replace(/\/+$/, '');
+
+// One fetch result → one verdict: null (fine), SKIP (not judged) or MOVED.
+//
+// Only a 2xx/3xx final answer can say where a page lives. On 2026-12-20 the
+// runner fetched https://www.bafin.de/EN/home_node_en.html and was bounced to
+// /error_path/400.html?al_req_id=… — the site's WAF refusing a datacenter IP.
+// That was reported as MOVED, although the same URL answered 200 from a
+// desktop. A refusal is the link check's job (lychee + the re-check judge it),
+// so it is reported as SKIP with the status, never as a move. The status is
+// also printed when the refusal comes from the cited URL itself, which used to
+// pass silently.
+//
+// A deleted page that redirects to a landing page still answers 200, so the
+// gov.pl case this checker exists for is still MOVED.
+export function classify(url, { status, finalUrl, error }, redirectOk = false) {
+  if (status === 0) {
+    return { level: 'SKIP', reason: error || 'unreachable' };
+  }
+  if (status >= 400) {
+    const from = finalUrl && normalize(finalUrl) !== normalize(url) ? ` from ${finalUrl}` : '';
+    return { level: 'SKIP', reason: `HTTP ${status}${from}` };
+  }
+  if (redirectOk) return null;
+  if (finalUrl && normalize(finalUrl) !== normalize(url)) {
+    return { level: 'MOVED', finalUrl, status };
+  }
+  return null;
+}

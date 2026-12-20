@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import {
-  gatherSources, collect, normalize, SOURCE_FILES, stageFiles,
+  gatherSources, collect, normalize, classify, SOURCE_FILES, stageFiles,
 } from '../../scripts/source-urls-lib.mjs';
 
 // What this guards: a field the collector stops recognising is a source that
@@ -80,4 +80,42 @@ test('normalise differs only on the trailing slash', () => {
   assert.notEqual(normalize('https://www.a.test/x'), normalize('https://a.test/x'));
   assert.notEqual(normalize('https://a.test/x'), normalize('https://a.test/'));
   assert.notEqual(normalize('https://a.test/x'), normalize('https://a.test/x?login=1'));
+});
+
+test('a redirect to an error page is a refusal, not a move', () => {
+  // The 2026-12-20 false positive: BaFin's WAF bounced the runner to its 400
+  // page while the cited URL answered 200 from a desktop.
+  const url = 'https://www.bafin.de/EN/home_node_en.html';
+  const v = classify(url, {
+    status: 400, finalUrl: 'https://www.bafin.de/error_path/400.html?al_req_id=x',
+  });
+  assert.equal(v.level, 'SKIP');
+  assert.match(v.reason, /^HTTP 400 from https:\/\/www\.bafin\.de\/error_path\//);
+});
+
+test('an error at the cited URL itself is reported, not passed', () => {
+  const v = classify('https://a.test/x', { status: 503, finalUrl: 'https://a.test/x' });
+  assert.deepEqual(v, { level: 'SKIP', reason: 'HTTP 503' });
+});
+
+test('a redirect to a live landing page is still a move', () => {
+  // The gov.pl case the checker was written for.
+  const v = classify('https://www.gov.pl/web/finanse/podatek', {
+    status: 200, finalUrl: 'https://www.gov.pl/',
+  });
+  assert.equal(v.level, 'MOVED');
+  assert.equal(v.finalUrl, 'https://www.gov.pl/');
+});
+
+test('redirectOk silences a move but not a refusal', () => {
+  assert.equal(classify('https://a.test/x', { status: 200, finalUrl: 'https://a.test/y' }, true), null);
+  assert.equal(classify('https://a.test/x', { status: 404, finalUrl: 'https://a.test/y' }, true).level, 'SKIP');
+});
+
+test('unreachable keeps its reason, and a clean answer has no finding', () => {
+  assert.deepEqual(
+    classify('https://a.test/x', { status: 0, finalUrl: null, error: 'timeout' }),
+    { level: 'SKIP', reason: 'timeout' }
+  );
+  assert.equal(classify('https://a.test/x/', { status: 200, finalUrl: 'https://a.test/x' }), null);
 });
