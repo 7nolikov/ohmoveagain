@@ -12,6 +12,7 @@
 // Usage:
 //   node scripts/check-staleness.mjs
 //   node scripts/check-staleness.mjs --warn-days=180 --fail-days=365
+//   node scripts/check-staleness.mjs --valid-until-warn-days=30
 //   node scripts/check-staleness.mjs --json          # emit JSON to stdout
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -28,6 +29,11 @@ const args = Object.fromEntries(
 const WARN_DAYS = Number(args['warn-days'] ?? 180);
 const FAIL_DAYS = Number(args['fail-days'] ?? 365);
 const JSON_MODE = !!args['json'];
+// validUntil used to have no warning at all: it passed until the day after,
+// then failed every deploy. All 12 calculator countries carry the same
+// 2026-12-31 date, so the first anyone would have heard of it was a red build
+// on 1 January. Warn this many days ahead so the weekly watch files it first.
+const VALID_UNTIL_WARN_DAYS = Number(args['valid-until-warn-days'] ?? 30);
 
 // Tier-based cadences. warn = fail - 30 so the watch fires 30d before the build breaks.
 const TIER_FAIL = { official: 365, supranational: 180, community: 90 };
@@ -67,6 +73,11 @@ function recordValidUntil(date, meta) {
   if (now > ts) {
     const overdueDays = Math.floor((now - ts) / 86_400_000);
     findings.push({ level: 'FAIL', kind: 'validUntil', date, age: overdueDays, ...meta });
+  } else {
+    const daysLeft = Math.floor((ts - now) / 86_400_000);
+    if (daysLeft < VALID_UNTIL_WARN_DAYS) {
+      findings.push({ level: 'WARN', kind: 'validUntil', date, daysLeft, ...meta });
+    }
   }
 }
 
@@ -172,7 +183,8 @@ if (JSON_MODE) {
       console.log(`${f.level}: ${f.file}  invalid source.type="${f.value}" (allowed: official, supranational, community)`);
     } else if (f.kind === 'validUntil') {
       const loc = f.line ? `:${f.line}` : (f.claim ? ` [${f.claim}]` : '');
-      console.log(`${f.level}: ${f.file}${loc}  validUntil=${f.date} (overdue ${f.age}d)`);
+      const when = f.level === 'FAIL' ? `overdue ${f.age}d` : `expires in ${f.daysLeft}d`;
+      console.log(`${f.level}: ${f.file}${loc}  validUntil=${f.date} (${when})`);
     } else {
       const loc = f.line ? `:${f.line}` : '';
       const ctx = f.tier ? `  tier=${f.tier}` : '';
