@@ -16,15 +16,17 @@
   flag: "🇭🇷"
   effectiveTaxRate: 0.23
   costOfLivingEUR: 2100
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: cited page re-read (20%/30%, local 15–23% / 25–33%); Income Tax Act amendments for 2027 not yet confirmed as adopted. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://porezna-uprava.gov.hr/en/income-t-ax-information-on-the-general-rules-rates-taxpayer-and-submitting-annual-income-tax-return/7322"
-    asOf: "2026-08-29"
+    asOf: "2026-12-20"
 - code: MNE
   flag: "🇲🇪"
   effectiveTaxRate: 0.15
   costOfLivingEUR: 1700
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: no official rate page readable; the 'Euro model' contribution reform was still in parliament. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://www.gov.me/en/taxadministration"
     asOf: "2026-07-25"
@@ -32,7 +34,8 @@
   flag: "🇩🇪"
   effectiveTaxRate: 0.42
   costOfLivingEUR: 2800
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: §32a EStG still shows the 2026 tariff; the 2027 tariff reform was not yet in the BGBl. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://www.bundesfinanzministerium.de/Web/EN/Home/home.html"
     asOf: "2026-07-25"
@@ -40,7 +43,8 @@
   flag: "🇵🇹"
   effectiveTaxRate: 0.28
   costOfLivingEUR: 2200
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: no official IRS rate table readable; OE2027 reportedly keeps 2026 rates. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://www.portaldasfinancas.gov.pt/at/html/index.html"
     asOf: "2026-08-08"
@@ -48,39 +52,43 @@
   flag: "🇪🇪"
   effectiveTaxRate: 0.22
   costOfLivingEUR: 1900
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: EMTA's rate page confirms 22% income tax and 33% social tax for 2026 but has no 2027 section yet. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
-    url: "https://www.emta.ee/en"
-    asOf: "2026-07-25"
+    url: "https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/tax-rates"
+    asOf: "2026-12-20"
 - code: GB
   flag: "🇬🇧"
   effectiveTaxRate: 0.33
   costOfLivingEUR: 2900
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: cited page re-read for 2026/27; valid to the end of that tax year. Re-review by validUntil.
+  validUntil: "2027-04-05"
   source:
     url: "https://www.gov.uk/income-tax-rates"
-    asOf: "2026-08-08"
+    asOf: "2026-12-20"
 - code: US
   flag: "🇺🇸"
   effectiveTaxRate: 0.35
   costOfLivingEUR: 3200
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: 2027 federal brackets not yet on irs.gov. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
-    url: "https://www.irs.gov/taxtopics/tc409"
-    asOf: "2026-07-25"
+    url: "https://www.irs.gov/taxtopics/tc554"
+    asOf: "2026-12-20"
 - code: NL
   flag: "🇳🇱"
   effectiveTaxRate: 0.42
   costOfLivingEUR: 2700
-  validUntil: "2026-12-31"
+  validUntil: "2027-12-31"
   source:
-    url: "https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/individuals"
-    asOf: "2026-07-25"
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen"
+    asOf: "2026-12-20"
 - code: FR
   flag: "🇫🇷"
   effectiveTaxRate: 0.33
   costOfLivingEUR: 2400
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: no official micro-entrepreneur rate page readable; loi de finances 2027 status unconfirmed. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://www.impots.gouv.fr/particulier"
     asOf: "2026-07-25"
@@ -88,15 +96,16 @@
   flag: "🇵🇱"
   effectiveTaxRate: 0.24
   costOfLivingEUR: 1700
-  validUntil: "2026-12-31"
+  validUntil: "2027-12-31"
   source:
-    url: "https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe"
-    asOf: "2026-07-25"
+    url: "https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym"
+    asOf: "2026-12-20"
 - code: CZ
   flag: "🇨🇿"
   effectiveTaxRate: 0.28
   costOfLivingEUR: 1800
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: only the 2027 minimum advances confirmed (ČSSZ); rates not re-read. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://financnisprava.gov.cz/en/individuals"
     asOf: "2026-07-25"
@@ -104,7 +113,8 @@
   flag: "🇷🇸"
   effectiveTaxRate: 0.20
   costOfLivingEUR: 1400
-  validUntil: "2026-12-31"
+  # Carried into 2027 provisionally on 2026-12-20: no official rate text readable; amendments in Sl. glasnik 80/26 not reviewed. Re-review by validUntil.
+  validUntil: "2027-03-31"
   source:
     url: "https://www.purs.gov.rs/eng.html"
     asOf: "2026-07-25"
