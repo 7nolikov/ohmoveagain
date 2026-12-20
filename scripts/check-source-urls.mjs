@@ -31,7 +31,7 @@
 //   node scripts/check-source-urls.mjs --timeout=30 --concurrency=4
 
 import {
-  gatherSources, normalize,
+  gatherSources, classify,
 } from './source-urls-lib.mjs';
 
 const args = Object.fromEntries(
@@ -104,17 +104,13 @@ for (const { url, status, finalUrl, error } of checked) {
   const owners = byUrl.get(url);
   const where = owners.map((o) => `${o.file}${o.id ? `:${o.id}` : ''}`).join(', ');
 
-  if (status === 0) {
-    // Unreachable is the link check's job, not this one. Reported so the run
-    // is honest about what it could not judge, but it does not fail the build.
-    findings.push({ level: 'SKIP', url, where, reason: error || 'unreachable' });
-    continue;
-  }
-
-  if (owners.every((o) => o.redirectOk)) continue;
-  if (finalUrl && normalize(finalUrl) !== normalize(url)) {
-    findings.push({ level: 'MOVED', url, finalUrl, where, status });
-  }
+  // Unreachable or refused is the link check's job, not this one. Reported as
+  // SKIP so the run is honest about what it could not judge, but it does not
+  // fail the build. See classify() for why a 4xx/5xx is never a move.
+  const verdict = classify(
+    url, { status, finalUrl, error }, owners.every((o) => o.redirectOk)
+  );
+  if (verdict) findings.push({ url, where, ...verdict });
 }
 
 if (JSON_MODE) {
@@ -130,7 +126,7 @@ if (JSON_MODE) {
   const moved = findings.filter((f) => f.level === 'MOVED').length;
   const skipped = findings.filter((f) => f.level === 'SKIP').length;
   console.log(
-    `\nSource URLs: ${byUrl.size} checked — ${moved} moved, ${skipped} unreachable (not judged).`
+    `\nSource URLs: ${byUrl.size} checked — ${moved} moved, ${skipped} unreachable or refused (not judged).`
   );
 }
 
