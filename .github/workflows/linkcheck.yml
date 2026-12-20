@@ -97,9 +97,10 @@ jobs:
           #
           # bundesfinanzministerium.de is excluded on the same kind of evidence
           # as gesetze-im-internet.de. From the runner it answered 503 to
-          # lychee, to the curl re-check (3 tries, 15s apart) and to Node's
-          # fetch in the source-URL step, in four consecutive runs: 48972052134,
-          # 49170724158, 50627245162 and 50636407563 (2026-12-12 to 12-20). The
+          # lychee and to the curl re-check (3 tries, 15s apart) in four
+          # consecutive runs: 48972052134, 49170724158, 50627245162 and
+          # 50636407563 (2026-12-12 to 12-20). Node's fetch in the source-URL
+          # step got 503 too in the one run that printed it (50636407563). The
           # same URL answers 200 from a desktop with the real Federal Ministry
           # of Finance homepage. It cites the DE calculator baseline, which
           # validUntil in data/countries.yaml re-reviews every tax year.
