@@ -34,20 +34,20 @@
   flag: "🇩🇪"
   effectiveTaxRate: 0.42
   costOfLivingEUR: 2800
-  # Carried into 2027 provisionally on 2026-12-20: §32a EStG still shows the 2026 tariff; the 2027 tariff reform was not yet in the BGBl. Re-review by validUntil.
+  # Carried into 2027 provisionally on 2026-12-20: BMF's official Lohnsteuer-Handbuch §32a gives the 2026 tariff (Grundfreibetrag 12,348 €, 42% from 69,879 €); the 2027 tariff reform was not yet in the BGBl. Re-review by validUntil.
   validUntil: "2027-03-31"
   source:
-    url: "https://www.bundesfinanzministerium.de/Web/EN/Home/home.html"
-    asOf: "2026-07-25"
+    url: "https://ksth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32a/inhalt.html"
+    asOf: "2026-12-20"
 - code: PT
   flag: "🇵🇹"
   effectiveTaxRate: 0.28
   costOfLivingEUR: 2200
-  # Carried into 2027 provisionally on 2026-12-20: no official IRS rate table readable; OE2027 reportedly keeps 2026 rates. Re-review by validUntil.
+  # Carried into 2027 provisionally on 2026-12-20: CIRS art. 68 on Portal das Finanças gives the 2026 table (12.20%–48%); the 2027 table was not yet published there. Re-review by validUntil.
   validUntil: "2027-03-31"
   source:
-    url: "https://www.portaldasfinancas.gov.pt/at/html/index.html"
-    asOf: "2026-08-08"
+    url: "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx"
+    asOf: "2026-12-20"
 - code: EE
   flag: "🇪🇪"
   effectiveTaxRate: 0.22
@@ -87,11 +87,11 @@
   flag: "🇫🇷"
   effectiveTaxRate: 0.33
   costOfLivingEUR: 2400
-  # Carried into 2027 provisionally on 2026-12-20: no official micro-entrepreneur rate page readable; loi de finances 2027 status unconfirmed. Re-review by validUntil.
+  # Carried into 2027 provisionally on 2026-12-20: impots.gouv.fr gives the 2026 barème (0/11/30/41/45%); the micro-entrepreneur contribution rates (URSSAF) could not be read and the loi de finances 2027 is unconfirmed. Re-review by validUntil.
   validUntil: "2027-03-31"
   source:
-    url: "https://www.impots.gouv.fr/particulier"
-    asOf: "2026-07-25"
+    url: "https://www.impots.gouv.fr/particulier/questions/comment-calculer-mon-taux-dimposition-dapres-le-bareme-progressif-de-limpot"
+    asOf: "2026-12-20"
 - code: PL
   flag: "🇵🇱"
   effectiveTaxRate: 0.24
@@ -104,11 +104,11 @@
   flag: "🇨🇿"
   effectiveTaxRate: 0.28
   costOfLivingEUR: 1800
-  # Carried into 2027 provisionally on 2026-12-20: only the 2027 minimum advances confirmed (ČSSZ); rates not re-read. Re-review by validUntil.
+  # Carried into 2027 provisionally on 2026-12-20: Finanční správa states PIT at 15% / 23%; ČSSZ confirms the 2027 minimum advances (5,281 CZK); social/health rates not re-read. Re-review by validUntil.
   validUntil: "2027-03-31"
   source:
-    url: "https://financnisprava.gov.cz/en/individuals"
-    asOf: "2026-07-25"
+    url: "https://financnisprava.gov.cz/cs/dane/danovy-system-cr/popis-systemu"
+    asOf: "2026-12-20"
 - code: RS
   flag: "🇷🇸"
   effectiveTaxRate: 0.20
