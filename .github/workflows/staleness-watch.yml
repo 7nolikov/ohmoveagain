@@ -82,7 +82,10 @@ jobs:
             const fmt = (f) => {
               const tier = f.tier ? \` (\${f.tier})\` : '';
               const ctx = f.source ? \` — source: \${f.source}\` : f.claim ? \` — claim: \${f.claim}\` : '';
-              return \`- \${f.level} \${f.file}\${tier}: \${f.kind}=\${f.date || ''}, age=\${f.age}d\${ctx}\`;
+              const loc = f.line ? \`:\${f.line}\` : '';
+              const when = f.daysLeft !== undefined ? \`expires in \${f.daysLeft}d\`
+                : f.kind === 'validUntil' ? \`overdue \${f.age}d\` : \`age=\${f.age}d\`;
+              return \`- \${f.level} \${f.file}\${loc}\${tier}: \${f.kind}=\${f.date || ''}, \${when}\${ctx}\`;
             };
             const lines = [...d.fails.map(fmt), ...d.warns.map(fmt)];
             process.stdout.write(lines.join('\n'));

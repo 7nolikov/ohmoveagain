@@ -80,3 +80,20 @@ test('staleness check reaches both inline nesting shapes', () => {
   // countries[].items[].source — the exit.yaml shape
   assert.ok(reported.has('us-mail-forward'), 'countries[].items[].source not covered');
 });
+
+test('validUntil warns before it fails the build', () => {
+  // It used to pass silently until the day after, then fail every deploy.
+  // A huge window makes every future validUntil in the data trip a warning.
+  const stdout = execFileSync(
+    process.execPath,
+    ['scripts/check-staleness.mjs', '--json', '--valid-until-warn-days=1000000'],
+    { encoding: 'utf8' }
+  );
+  const { fails, warns } = JSON.parse(stdout);
+  const upcoming = warns.filter((w) => w.kind === 'validUntil');
+  const expired = fails.filter((f) => f.kind === 'validUntil');
+  assert.ok(upcoming.length + expired.length > 0, 'no validUntil date was examined');
+  for (const w of upcoming) {
+    assert.ok(Number.isInteger(w.daysLeft) && w.daysLeft >= 0, `bad daysLeft on ${w.file}:${w.line}`);
+  }
+});
