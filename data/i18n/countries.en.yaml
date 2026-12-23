@@ -9,7 +9,7 @@ HR:
 MNE:
   name: "Montenegro"
   note: "Lowest headline rate in the region; weakest banking and EU-market access."
-  sourceLabel: "Tax Administration of Montenegro"
+  sourceLabel: "Personal Income Tax Act (gov.me)"
 DE:
   name: "Germany"
   note: "Strong market, heavy tax load, rigorous bureaucracy. Blue Card friendly."
@@ -25,11 +25,11 @@ EE:
 GB:
   name: "United Kingdom"
   note: "Outside IR35 Ltd company baseline. Inside IR35 pushes effective rate higher. Post-Brexit visa friction for HR."
-  sourceLabel: "HMRC — income tax rates"
+  sourceLabel: "HMRC — tax on dividends"
 US:
   name: "United States"
   note: "Federal + mid-tier state + self-employment tax blended. CoL is a mid-tier city (Austin / Denver). Varies wildly by state."
-  sourceLabel: "IRS — tax rates and brackets"
+  sourceLabel: "IRS — self-employment tax"
 NL:
   name: "Netherlands"
   note: "ZZP freelancer baseline. Box 1 rates are steep. 30% ruling for recent arrivals not included."

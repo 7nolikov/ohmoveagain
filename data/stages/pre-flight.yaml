@@ -8,7 +8,7 @@ sources:
   - id: hcch-apostille
     url: "https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille"
     type: supranational
-    lastChecked: "2026-07-25"
+    lastChecked: "2026-12-23"
   - id: hr-justice
     url: "https://mpudt.gov.hr/"
     type: official
@@ -22,9 +22,9 @@ sources:
     type: official
     lastChecked: "2026-04-22"
   - id: eu-blue-card
-    url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/legal-migration-and-resettlement/work_en"
+    url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-croatia_en"
     type: supranational
-    lastChecked: "2026-07-25"
+    lastChecked: "2026-12-23"
   - id: porezna
     url: "https://porezna-uprava.gov.hr/en/"
     type: official
@@ -44,11 +44,11 @@ sources:
   - id: iata-live-animals
     url: "https://www.iata.org/en/programs/cargo/live-animals/"
     type: supranational
-    lastChecked: "2026-07-25"
+    lastChecked: "2026-12-23"
   - id: cites
-    url: "https://cites.org/eng/disc/what.php"
+    url: "https://environment.ec.europa.eu/topics/nature-and-biodiversity/wildlife-trade_en"
     type: supranational
-    lastChecked: "2026-07-25"
+    lastChecked: "2026-12-23"
 
 claims:
   - id: passport-validity

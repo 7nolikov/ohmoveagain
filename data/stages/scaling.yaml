@@ -10,17 +10,17 @@ sources:
     type: official
     lastChecked: "2026-03-01"
   - id: eu-blue-card
-    url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/legal-migration-and-resettlement/work_en"
+    url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en"
     type: supranational
-    lastChecked: "2026-07-25"
+    lastChecked: "2026-12-23"
   - id: mup-stay
     url: "https://mup.gov.hr/stay-in-the-republic-of-croatia/281621"
     type: official
     lastChecked: "2026-02-15"
   - id: eu-vat
-    url: "https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates/country-specific-information-vat_en"
+    url: "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-exemptions/index_en.htm"
     type: supranational
-    lastChecked: "2026-07-25"
+    lastChecked: "2026-12-23"
   - id: regos
     url: "https://regos.hr/en/"
     type: official
