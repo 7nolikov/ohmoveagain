@@ -119,3 +119,18 @@ test('unreachable keeps its reason, and a clean answer has no finding', () => {
   );
   assert.equal(classify('https://a.test/x/', { status: 200, finalUrl: 'https://a.test/x' }), null);
 });
+
+test('a redirect to the site\'s maintenance page is not a move', () => {
+  // DRV, 2026-12-23: planned downtime, served as 200 from /error_path/.
+  const v = classify(
+    'https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/x.html',
+    { status: 200, finalUrl: 'https://www.deutsche-rentenversicherung.de/error_path/maintenance.html' }
+  );
+  assert.equal(v.level, 'SKIP');
+  assert.match(v.reason, /error page/);
+  // …but a path that merely contains the words is still judged normally.
+  assert.equal(
+    classify('https://a.test/x', { status: 200, finalUrl: 'https://a.test/docs/error_path/' }).level,
+    'MOVED'
+  );
+});
