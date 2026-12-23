@@ -86,6 +86,10 @@ export const normalize = (u) => u.replace(/\/+$/, '');
 //
 // A deleted page that redirects to a landing page still answers 200, so the
 // gov.pl case this checker exists for is still MOVED.
+const isErrorPage = (u) => {
+  try { return /^\/error_path\//.test(new URL(u).pathname); } catch { return false; }
+};
+
 export function classify(url, { status, finalUrl, error }, redirectOk = false) {
   if (status === 0) {
     return { level: 'SKIP', reason: error || 'unreachable' };
@@ -93,6 +97,15 @@ export function classify(url, { status, finalUrl, error }, redirectOk = false) {
   if (status >= 400) {
     const from = finalUrl && normalize(finalUrl) !== normalize(url) ? ` from ${finalUrl}` : '';
     return { level: 'SKIP', reason: `HTTP ${status}${from}` };
+  }
+  // Same refusal, served with a 200. German federal sites run on the
+  // Government Site Builder CMS, which sends every error and maintenance
+  // window to /error_path/… — on 2026-12-23 deutsche-rentenversicherung.de
+  // redirected every page to /error_path/maintenance.html (planned downtime
+  // to 28 Dec) and this reported the DRV source as MOVED. A page sent to the
+  // site's own error path did not move; it is temporarily unavailable.
+  if (finalUrl && isErrorPage(finalUrl)) {
+    return { level: 'SKIP', reason: `HTTP ${status} error page ${finalUrl}` };
   }
   if (redirectOk) return null;
   if (finalUrl && normalize(finalUrl) !== normalize(url)) {
